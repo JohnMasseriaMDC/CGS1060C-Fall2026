@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGS 1060C — Lecture 10 Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14; --panel: #0e1420; --panel-2: #131b2a; --line: #1e293b;
+  --text: #dbe3f0; --muted: #8b9bb4; --accent: #f0b429; --accent-dim: #7a5c14;
+  --warn: #f87171; --ok: #4ade80; --info: #60a5fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300; font-size: 16.5px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+pre, code, kbd, samp, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+}
+header.doc { position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.doc .inner { max-width: 860px; margin: 0 auto; padding: 18px 24px 12px; }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+}
+header.doc h1 { margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -.01em; }
+header.doc .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+nav.sections { max-width: 860px; margin: 0 auto; padding: 0 24px 14px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+nav.sections a {
+  font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 11px; transition: all .15s ease;
+}
+nav.sections a:hover { color: var(--accent); border-color: var(--accent-dim); background: var(--panel); }
+main { max-width: 860px; margin: 0 auto; padding: 36px 24px 90px; }
+section { margin-bottom: 46px; }
+section > .eyebrow { margin-bottom: 3px; }
+h2 { font-size: 22px; font-weight: 600; margin: 0 0 14px; letter-spacing: -.01em; }
+h3 { font-size: 16.5px; font-weight: 600; color: #f2f6fc; margin: 26px 0 4px; }
+p { margin: 12px 0; }
+strong { font-weight: 600; color: #f2f6fc; }
+em { color: var(--muted); font-style: italic; }
+a { color: var(--info); }
+ul, ol { padding-left: 22px; margin: 12px 0; }
+li { margin: 7px 0; }
+li::marker { color: var(--accent-dim); }
+.topic-num {
+  font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  color: var(--accent); font-size: .82em; font-weight: 500; margin-right: 9px;
+}
+.callout { margin: 20px 0; padding: 15px 18px; border-radius: 0 8px 8px 0; background: var(--panel); border-left: 3px solid var(--line); }
+.callout p:first-child { margin-top: 0; } .callout p:last-child { margin-bottom: 0; }
+.callout .label {
+  display: block; font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0; font-size: 10.5px; letter-spacing: .16em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.callout-warn { border-left-color: var(--warn); } .callout-warn .label { color: var(--warn); }
+.callout-info { border-left-color: var(--info); } .callout-info .label { color: var(--info); }
+.callout-note { border-left-color: var(--accent); } .callout-note .label { color: var(--accent); }
+.callout-key { border-left-color: var(--ok); background: linear-gradient(90deg, rgba(74,222,128,.06), var(--panel)); }
+.callout-key .label { color: var(--ok); }
+.table-wrap { margin: 20px 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--panel); }
+th {
+  background: var(--panel-2); text-align: left; font-weight: 600; font-size: 11.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); padding: 10px 13px; border-bottom: 1px solid var(--line);
+}
+td { padding: 10px 13px; border-bottom: 1px solid rgba(30,41,59,.55); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(240,180,41,.035); }
+kbd {
+  background: var(--panel-2); border: 1px solid #2c3a52; border-bottom-width: 2px; border-radius: 4px;
+  padding: 2px 6px; font-size: .84em; color: var(--accent); white-space: nowrap;
+}
+pre {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+}
+pre code { background: none; border: none; padding: 0; color: var(--text); }
+.activity {
+  margin: 22px 0; background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;
+}
+.activity h3 { margin-top: 0; color: var(--accent); }
+.activity ol, .activity ul { margin-bottom: 0; }
+.reminder-list { list-style: none; padding-left: 0; }
+.reminder-list li { padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(30,41,59,.5); position: relative; font-size: 15px; }
+.reminder-list li:last-child { border-bottom: none; }
+.reminder-list li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent); }
+code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: .88em; color: var(--accent); }
+footer {
+  max-width: 860px; margin: 0 auto; padding: 22px 24px 60px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+@media print { header.doc { position: static; } nav.sections { display: none; } }
+
+blockquote { margin: 18px 0; padding: 14px 18px; background: var(--panel);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+blockquote p { margin: 0; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <div class="inner">
+    <div class="eyebrow">CGS 1060C &middot; Miami Dade College &middot; Lecture 10 (Week 11)</div>
+    <h1>Search Smarter, Think Like a Programmer &amp; PowerPoint</h1>
+    <div class="sub">Tuesday, November 18, 2026 &middot; Online (Microsoft Teams)</div>
+  </div>
+  <nav class="sections">
+    <a href="#objectives">Objectives</a>
+    <a href="#engines">How search works</a>
+    <a href="#operators">Search operators</a>
+    <a href="#craap">Judging sources</a>
+    <a href="#plagiarism">Plagiarism</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#flowcharts">Flowcharts</a>
+    <a href="#pseudocode">Pseudocode to Python</a>
+    <a href="#testing">Testing &amp; the SDLC</a>
+    <a href="#languages">Languages</a>
+    <a href="#powerpoint">PowerPoint</a>
+    <a href="#grading">Your grade</a>
+    <a href="#homework">Homework</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="objectives">
+  <div class="eyebrow">Agenda</div>
+  <h2>What you should be able to do after this session</h2>
+  <ul>
+    <li>Explain what a search engine actually searches, and what <strong>crawling</strong>, <strong>indexing</strong> and <strong>PageRank</strong> mean.</li>
+    <li>Use Boolean logic and Google's operators to narrow a search deliberately.</li>
+    <li>Apply the <strong>CRAAP test</strong> to decide whether a source is trustworthy.</li>
+    <li>Identify the four kinds of plagiarism, including the two people don't expect.</li>
+    <li>Define an <strong>algorithm</strong>, draw it as a <strong>flowchart</strong>, write it as <strong>pseudocode</strong>, and recognize it in Python.</li>
+    <li>Describe the <strong>software development lifecycle</strong> and why testing happens where it does.</li>
+    <li>Distinguish <strong>compiled</strong> from <strong>interpreted</strong> languages and name the generations of programming languages.</li>
+    <li>Use PowerPoint's header/footer, layout, alignment, animation, hyperlink and hidden-slide features.</li>
+  </ul>
+  <div class="callout callout-note">
+    <span class="label">Next week</span>
+    <p><strong>Hour of Code</strong>, worked in class. It uses a visual programming language based on <strong>Scratch</strong> (from MIT) &mdash; you drag blocks together instead of typing syntax. Tonight's programming lecture is the lead-in. I'll demonstrate, then stay in the main room so anyone can ask for help, including on other assignments you're behind on.</p>
+  </div>
+</section>
+
+<section id="engines">
+  <div class="eyebrow">Internet research</div>
+  <h2><span class="topic-num">01</span>How a search engine actually works</h2>
+
+  <div class="callout callout-key">
+    <span class="label">Google does not search the internet</span>
+    <p>It searches <strong>its own index</strong> &mdash; a database built in advance. The live web is far too large and too slow to read when you press Enter.</p>
+  </div>
+
+  <h3>Crawling and indexing</h3>
+  <p>Automated programs called <strong>bots</strong> (or crawlers) read web pages, store the words they find in an index, and follow every link on the page to discover more pages. Because pages change constantly, crawlers return periodically to check what's different and update the index.</p>
+  <p>This is the innovation <strong>HTML</strong> made possible: a document that contains pointers to other documents, which contain pointers to others. The link is what lets a crawler walk the whole web from almost any starting point.</p>
+
+  <div class="callout callout-note">
+    <span class="label">Textbook drift</span>
+    <p>The book says site owners must <strong>submit their URL</strong> to search engines. That hasn't been necessary for years &mdash; Google will find you. You can still publish a <strong>sitemap</strong>, a short index file describing how your pages are laid out, and it doesn't hurt, but search engines index sites perfectly well without one.</p>
+  </div>
+
+  <h3>PageRank &mdash; the idea that built Google</h3>
+  <p>Two Stanford PhD students, <strong>Sergey Brin</strong> and <strong>Larry Page</strong>, noticed something about academic papers. Open <strong>scholar.google.com</strong>, search any topic, and each result shows how many other papers cite it &mdash; some have 2,400 citations, some 5,500. <strong>The more papers cite a paper, the more important it probably is.</strong></p>
+  <p>Their insight: web pages behave the same way. A page that many other pages link to is probably worth reading. They called the algorithm <strong>PageRank</strong> &mdash; a pun on Larry Page's surname.</p>
+  <div class="callout callout-info">
+    <span class="label">The clever part</span>
+    <p>Rank isn't just a headcount of inbound links. <strong>A link from a high-ranked page is worth more than a link from an unknown one.</strong> In the diagram from class, page C had exactly one inbound link &mdash; but it came from page B, the highest-ranked page on the map, so page C ranked high too.</p>
+    <p>The academic analogy again: one citation from Einstein means more than fifty from nobody in particular.</p>
+  </div>
+
+  <h3>Search engine optimization &mdash; and gaming it</h3>
+  <p><strong>SEO</strong> is the practice of building a site so search engines index and rank it well. It's a real marketing job, and a legitimate one.</p>
+  <p>But once Google described how PageRank worked, bad actors built networks of dummy sites and bots that posted comments containing links back to the site they wanted promoted &mdash; manufacturing the appearance of importance. Google changes the algorithm, the spammers adapt, repeat. Think of it as spy versus spy.</p>
+  <div class="callout callout-warn">
+    <span class="label">The consequence for you</span>
+    <p><strong>The top result is not the most reliable result.</strong> It's the page that was best optimized for the search engine. Those are different things.</p>
+  </div>
+
+  <h3>How AI changed this</h3>
+  <p>Search still works the same way underneath. What's new is the last step: the engine takes the top pages it found, feeds their text into a large language model (Gemini, for Google), and returns a <strong>summary</strong> instead of a list of links.</p>
+  <p>That's <strong>RAG</strong> &mdash; Retrieval Augmented Generation, the same thing NotebookLM does. And it's why these answers can show you a <strong>link to the source</strong>: the answer came from a document the system just read, not from the model's memory.</p>
+  <div class="callout callout-key">
+    <span class="label">Why a plain chatbot usually can't cite anything</span>
+    <p>Ask a model a question with no search attached, and the answer comes from its training. It's a bit like me knowing the Civil War started in 1861 &mdash; I can't tell you which book taught me that. The knowledge is there; the source isn't.</p>
+    <p>So when you see footnotes, retrieval happened. <strong>Click them.</strong> Trust but verify.</p>
+  </div>
+</section>
+
+<section id="operators">
+  <div class="eyebrow">Internet research</div>
+  <h2><span class="topic-num">02</span>Boolean logic and search operators</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Operator</th><th>Effect on results</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AND</strong></td><td><strong>Narrows.</strong> Only pages with <em>all</em> the terms. More terms, fewer results.</td><td>Pages with <em>puppy</em> AND <em>kitten</em> &mdash; just the overlap</td></tr>
+      <tr><td><strong>OR</strong></td><td><strong>Widens.</strong> Pages with <em>either</em> term. Returns the most results of the three.</td><td>Pages with <em>puppy</em> OR <em>kitten</em> &mdash; both circles</td></tr>
+      <tr><td><strong>NOT</strong></td><td><strong>Excludes.</strong> Removes pages containing the term.</td><td><em>puppy</em> NOT <em>kitten</em></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">Two textbook corrections</span>
+    <p><strong>You don't type AND.</strong> Google assumes it. Typing <code>flu vaccine</code> already means "pages with both words." Typing the word <em>and</em> may just make Google look for that word on the page.</p>
+    <p><strong>You don't type NOT either.</strong> Google uses a <strong>minus sign</strong> pressed against the word: <code>flu vaccine -covid</code>.</p>
+  </div>
+
+  <h3>The operators worth memorizing</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Syntax</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><code>flu vaccine</code></td><td>Both words. AND is implied.</td></tr>
+      <tr><td><code>nurse OR nursing</code></td><td>Either word.</td></tr>
+      <tr><td><code>flu vaccine -covid</code></td><td>Excludes pages containing "covid".</td></tr>
+      <tr><td><code>"exact phrase here"</code></td><td>Double quotes match the phrase exactly, not the individual words.</td></tr>
+      <tr><td><code>site:cdc.gov</code></td><td>Restricts to one site or domain. Also <code>site:.gov</code>, <code>site:.edu</code>.</td></tr>
+      <tr><td><code>filetype:pdf</code></td><td>Returns only PDFs.</td></tr>
+      <tr><td><code>intitle:word</code></td><td>The word must appear in the page title.</td></tr>
+      <tr><td><code>(nurse OR nursing) burnout</code></td><td>Parentheses group terms &mdash; standard in library databases.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">Spaces matter &mdash; this was the tricky Kahoot question</span>
+    <p><code>filetype:pdf</code> works. <code>filetype: pdf</code> <strong>does not</strong> &mdash; Google reads it as the operator plus a separate search word. Same for <code>site:</code> and <code>intitle:</code>. <strong>No space after the colon.</strong></p>
+  </div>
+
+  <h3>Google Advanced Search</h3>
+  <p>Visit <strong>google.com/advancedsearch</strong> for a form version of all of this: all of these words, this exact phrase, none of these words, this site or domain, this file type &mdash; plus a <strong>date filter</strong>, which matters enormously when information changes fast.</p>
+  <p>That date filter is the fix for a problem you'll hit constantly: searching for a Windows error returns results spanning thirty years. Add the version, or restrict to the last month.</p>
+
+  <div class="callout callout-info">
+    <span class="label">Where Boolean search falls short &mdash; and AI helps</span>
+    <p>Suppose you want pages about flu but not COVID. <code>-covid</code> will also throw away genuinely useful pages that merely <em>mention</em> COVID in passing, because the operator only matches words &mdash; it doesn't understand meaning.</p>
+    <p>A language model can read those pages and answer the question you actually meant. That's the real advantage of AI search over keyword search.</p>
+  </div>
+</section>
+
+<section id="craap">
+  <div class="eyebrow">Internet research</div>
+  <h2><span class="topic-num">03</span>The CRAAP test &mdash; judging a source</h2>
+  <p>Five questions before you trust anything. <em>(Note the spelling: CRAAP, with two A's.)</em></p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Letter</th><th>Question</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>C</strong> &mdash; Currency</td><td>When was it published or updated? Is it recent enough?</td><td>Depends entirely on the topic. The Federalist Papers don't go stale &mdash; they're historical documents. Vaccine effectiveness data does.</td></tr>
+      <tr><td><strong>R</strong> &mdash; Relevance</td><td>Does it answer <em>your</em> question, at the right depth?</td><td>&mdash;</td></tr>
+      <tr><td><strong>A</strong> &mdash; Authority</td><td>Who wrote it? What are their credentials? Was it peer reviewed?</td><td>See below.</td></tr>
+      <tr><td><strong>A</strong> &mdash; Accuracy</td><td>Is the evidence checkable? Is the result repeatable?</td><td>See below.</td></tr>
+      <tr><td><strong>P</strong> &mdash; Purpose</td><td>Why does this exist &mdash; to inform, to sell, or to persuade?</td><td>See below.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Authority: what peer review actually is</h3>
+  <p>Before a paper appears in an academic journal, other researchers in the field review it &mdash; checking the method, the data and the conclusions. Researchers typically must supply their underlying data so statisticians can examine it.</p>
+  <p>Peer review is a high bar. <strong>It is not perfect.</strong> Journals do retract papers when problems surface later, including in well-known cases around vaccines and autism. One way fabrication gets caught is statistical: humans inventing numbers pick digits in non-random patterns, and that shows up in the dataset.</p>
+
+  <div class="callout callout-key">
+    <span class="label">Accuracy: the cold fusion example</span>
+    <p>In <strong>1989</strong>, two chemists published a claim that they had produced energy through nuclear fusion &mdash; two hydrogen atoms combining into helium, the reaction that powers the sun, normally requiring immense heat and pressure &mdash; at room temperature.</p>
+    <p>Other scientists could not reproduce the result. <strong>If a result isn't repeatable, it isn't established.</strong> That's the heart of accuracy.</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">Purpose: a story against myself</span>
+    <p>I was reading news on my phone and clicked an ad headed "the 10 best bone conduction headphones." It looked like a legitimate comparison. I bought the top pick. Then it offered me a second at 75% off, and I bought that too.</p>
+    <p>They're garbage. The ad was written by the company selling them. <strong>The thing I should have done was search the product name by itself</strong> &mdash; the bad reviews were right there.</p>
+  </div>
+
+  <h3>Checking a source quickly</h3>
+  <ul class="reminder-list">
+    <li><strong>Look at the domain.</strong> <code>.gov</code> and <code>.edu</code> are restricted and harder to fake &mdash; though not immune to bad actors.</li>
+    <li><strong>Check when the domain was registered.</strong> A site created a month ago making large claims is a red flag.</li>
+    <li><strong>No author and no citations?</strong> There's nothing to verify. Skip it.</li>
+    <li><strong>Social media is current but unverified.</strong> When Microsoft Exchange went down last Thursday, X was the fastest place to find out &mdash; and also a place where you can't tell who's talking.</li>
+    <li><strong>Watch for confirmation bias.</strong> We all believe things that confirm what we already think. If a claim makes you nod immediately, that's exactly when to check it.</li>
+    <li><strong>Reverse image search.</strong> Google Lens will tell you where an image came from &mdash; increasingly necessary with AI-generated images and deepfakes.</li>
+  </ul>
+
+  <div class="callout callout-info">
+    <span class="label">Wikipedia, used correctly</span>
+    <p><strong>Don't cite Wikipedia.</strong> Do use it: read the article, then scroll to the <strong>references at the bottom</strong> and go to the original sources. Those are what you cite.</p>
+    <p>If a reference link is dead, try <strong>web.archive.org</strong> &mdash; the Wayback Machine keeps dated snapshots of pages, so you can see what a site said on a specific day years ago.</p>
+  </div>
+</section>
+
+<section id="plagiarism">
+  <div class="eyebrow">Internet research</div>
+  <h2><span class="topic-num">04</span>Four kinds of plagiarism</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Direct</strong></td><td>Copying text exactly with no quotation marks and no citation.</td></tr>
+      <tr><td><strong>Paraphrasing without citation</strong></td><td>Rewording someone's idea in your own words. <strong>No quotation marks needed &mdash; but you must still cite it.</strong> This one catches people.</td></tr>
+      <tr><td><strong>Patchwork</strong></td><td>Stitching phrases from several sources together into something that looks original.</td></tr>
+      <tr><td><strong>False citation</strong></td><td>Citing incorrectly, or citing a source that doesn't exist.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>In the academic world there are no accidents &mdash; when you submit a paper, you're vouching for it. You <em>can</em> draw your own conclusions from someone else's idea; you just have to say whose idea you started from. (A well-known history author had a serious public problem over exactly this.)</p>
+  <div class="callout callout-info">
+    <span class="label">Word does citations for you</span>
+    <p>Formatting references in APA, MLA or Chicago used to be genuinely tedious &mdash; what's italicized, what's in caps, where the period goes. <strong>Word's References tab handles all of it.</strong> Enter the source details once and it formats and updates everything.</p>
+    <p><em>APA is the American <strong>Psychological</strong> Association. MLA is the Modern Language Association.</em></p>
+  </div>
+</section>
+
+<section id="algorithms">
+  <div class="eyebrow">Computer programming</div>
+  <h2><span class="topic-num">05</span>From idea to code</h2>
+
+  <div class="callout callout-key">
+    <span class="label">The whole lecture in one sentence</span>
+    <p><strong>A computer does exactly what you tell it to do, and only what you tell it to do.</strong></p>
+  </div>
+
+  <p>In class I showed a video of a teacher following her students' written instructions for making a peanut butter and jelly sandwich, <em>literally</em>. One wrote "get bread, get peanut butter, get jelly" &mdash; so she set all three on the counter and declared herself done. One wrote "you must put on the jelly" &mdash; so she put the jelly on <em>herself</em>.</p>
+  <p>Nobody mentioned a plate. Nobody mentioned a knife. Those students had written an <strong>algorithm</strong>, and discovered that the instructions in their head weren't the instructions on the page.</p>
+
+  <h3>What an algorithm is</h3>
+  <p>A <strong>step-by-step plan for solving a problem.</strong> The word comes from <strong>al-Khwarizmi</strong>, a 9th-century Persian mathematician whose name was Latinized to <em>Algorithmi</em> &mdash; the same root that gives us <em>algebra</em>.</p>
+  <p>Think of it as a recipe, pitched slightly higher. There are algorithms for sorting numbers, for searching, for compressing images &mdash; thousands of them.</p>
+
+  <h3>The four stages</h3>
+  <ol>
+    <li><strong>Define</strong> the problem &mdash; exactly what must the program do?</li>
+    <li><strong>Plan</strong> the algorithm &mdash; flowchart, then pseudocode.</li>
+    <li><strong>Code</strong> it in a real language.</li>
+    <li><strong>Test</strong> it.</li>
+  </ol>
+  <p>These apply at every scale. At the 30,000-foot level someone defines an entire system; at ground level you define one small function that takes a value and does something with it. Same four steps.</p>
+  <div class="callout callout-info">
+    <span class="label">Who writes the definition</span>
+    <p>In software engineering this stage is <strong>requirements definition</strong>, and it's usually done by a <strong>business analyst</strong> &mdash; someone who understands both the business (banking, cruise lines, healthcare) <em>and</em> how to document requirements so developers can build from them.</p>
+  </div>
+
+  <h3>Our worked example</h3>
+  <blockquote>
+    <p><strong>Calculate a student's tuition for one semester.</strong><br>
+    Input: number of credits. Must be a whole number greater than zero.<br>
+    Rule: under 15 credits, $500 per credit. 15 credits or more, $350 per credit.<br>
+    Output: the total cost.</p>
+  </blockquote>
+  <p>We carried this one problem through all four stages &mdash; flowchart, pseudocode, Python, tests.</p>
+</section>
+
+<section id="flowcharts">
+  <div class="eyebrow">Computer programming</div>
+  <h2><span class="topic-num">06</span>Flowcharts</h2>
+  <p>Algorithms are built from three structures: <strong>sequence</strong> (do this, then this), <strong>decision</strong> (if yes go here, if no go there), and <strong>loops</strong> (repeat until something changes).</p>
+  <p>Every decision ultimately resolves to <strong>true or false</strong>. The question can be complicated; the answer is always one of two.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Shape</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Oval</strong></td><td>Start or end</td></tr>
+      <tr><td><strong>Parallelogram</strong></td><td>Input or output</td></tr>
+      <tr><td><strong>Rectangle</strong></td><td>A process or calculation</td></tr>
+      <tr><td><strong>Diamond</strong></td><td>A decision &mdash; a yes/no question</td></tr>
+      <tr><td><strong>Arrow</strong></td><td>Flow from one step to the next</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The tuition flowchart: <em>Start</em> &rarr; ask for credits &rarr; <strong>diamond:</strong> is it a whole number above zero? &rarr; <em>No:</em> show an error and ask again &rarr; <em>Yes:</em> <strong>diamond:</strong> is it under 15 credits? &rarr; calculate at $500 or at $350 &rarr; display the cost &rarr; <em>End</em>.</p>
+  <p>Full flowcharts aren't drawn for every small program. They're valuable for complex systems and for understanding how control flows &mdash; which is exactly what next week's visual programming language makes you do by dragging blocks.</p>
+</section>
+
+<section id="pseudocode">
+  <div class="eyebrow">Computer programming</div>
+  <h2><span class="topic-num">07</span>Pseudocode, then Python</h2>
+
+  <p><strong>Pseudocode</strong> is plain English written in the shape of code. It isn't any real language, so nothing has to compile and no syntax can be wrong &mdash; it exists so you can work out the logic before you fight the grammar.</p>
+
+  <pre><code>INPUT credits
+WHILE credits is not a whole number above zero
+    DISPLAY "Enter a whole number above zero"
+    INPUT credits
+IF credits &lt; 15
+    cost = credits × 500
+ELSE
+    cost = credits × 350
+DISPLAY cost</code></pre>
+
+  <p>Translating to Python, the structure survives and the details change:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pseudocode</th><th>Python</th></tr></thead>
+    <tbody>
+      <tr><td>INPUT</td><td><code>input()</code> &mdash; a function</td></tr>
+      <tr><td>DISPLAY</td><td><code>print()</code></td></tr>
+      <tr><td>WHILE / IF / ELSE</td><td><code>while</code> / <code>if</code> / <code>else</code> &mdash; <strong>lowercase</strong></td></tr>
+      <tr><td>&times;</td><td><code>*</code> &mdash; the asterisk</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-key">
+    <span class="label">Two things that trip everyone up</span>
+    <p><strong>Python is case sensitive.</strong> <code>if</code> works; <code>IF</code> doesn't. Same for <code>else</code>, <code>while</code> and every variable name you invent.</p>
+    <p><strong>Assignment reads right to left.</strong> In <code>credits = input("...")</code>, Python evaluates the right side first &mdash; calls <code>input()</code>, prints the prompt, waits for you to type and press Enter &mdash; and then puts the result into <code>credits</code>.</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">input() always gives you text</span>
+    <p>Whatever the user types arrives as a <strong>string</strong>, even if they typed digits. To do arithmetic with it you must convert: <code>int(credits)</code>.</p>
+    <p>This is the single most common beginner bug in Python, and it's why the program has that conversion wrapped around the comparison.</p>
+  </div>
+
+  <p>Python also uses <strong>indentation</strong> rather than curly braces to show what's inside a loop or an <code>if</code>. It's readable, and it's unforgiving &mdash; along with the colons at the end of <code>while</code> and <code>if</code> lines, and <code>==</code> rather than <code>=</code> for comparison.</p>
+
+  <div class="callout callout-info">
+    <span class="label">A real bug, found live</span>
+    <p>While reading the sample program in class I noticed its validation checks whether the value <em>equals</em> zero &mdash; but the requirement is <em>greater than</em> zero. So the program would happily accept &minus;3 credits.</p>
+    <p>That's a <strong>logic error</strong>: perfectly valid Python that does the wrong thing. Worth knowing that even a prepared teaching example has one.</p>
+  </div>
+
+  <h3>Infinite loops</h3>
+  <p>A loop whose test condition never becomes false runs forever. The classic cause is forgetting to increment the counter &mdash; or misspelling it, so you're incrementing a different variable than the one you're testing.</p>
+  <p>Apple's original headquarters address was <strong>1 Infinite Loop</strong>, in Cupertino, California. Programmers do have a sense of humor; it isn't always a good one.</p>
+</section>
+
+<section id="testing">
+  <div class="eyebrow">Computer programming</div>
+  <h2><span class="topic-num">08</span>Testing and the software development lifecycle</h2>
+
+  <h3>What to test</h3>
+  <ul>
+    <li><strong>Normal values</strong> &mdash; 12 credits.</li>
+    <li><strong>Boundary values</strong> &mdash; exactly 15, where the price rule changes.</li>
+    <li><strong>Just below the boundary</strong> &mdash; 14.</li>
+    <li><strong>Invalid values</strong> &mdash; zero, &minus;3, 2.5.</li>
+    <li><strong>Garbage</strong> &mdash; letters, or nothing at all.</li>
+  </ul>
+
+  <div class="callout callout-key">
+    <span class="label">Zero errors does not mean it works</span>
+    <p>When a compiler reports no errors, it means no <strong>syntax errors</strong> &mdash; nothing misspelled, no missing colon. It says nothing about whether your program produces the right answer.</p>
+    <p>That's a <strong>logic error</strong>, and no compiler will ever catch it. I spent a lot of my first computing job explaining this to people whose programs compiled cleanly and gave wrong results.</p>
+  </div>
+
+  <h3>Alpha and beta testing</h3>
+  <p><strong>Alpha testing</strong> is done inside the company. At some point a project lead freezes new features and the internal team tests what's there. <strong>Beta testing</strong> releases the software to a small group of real users outside the company, who get early access in exchange for reporting problems.</p>
+  <p>Modern teams also run <strong>automated tests</strong> every time a developer submits a change. If the tests fail, the change is rejected before it reaches anyone.</p>
+
+  <div class="callout callout-info">
+    <span class="label">Catch bugs early &mdash; it's about money</span>
+    <p>A bug caught by an automated test costs almost nothing. One caught in beta costs more. One that reaches customers costs the most of all. That's why Apple so often ships a .1 release days after a major OS update.</p>
+    <p>Counterpoint, and it's a real one: <strong>there's no test like production.</strong> You can't simulate everything.</p>
+  </div>
+
+  <h3>The SDLC</h3>
+  <p><strong>Software</strong> (or <strong>Systems</strong>) <strong>Development Lifecycle:</strong> investigate &rarr; analyze &rarr; design &rarr; develop &rarr; test &rarr; implement &rarr; maintain. And it's a loop &mdash; find a bug in maintenance and you go back to analysis to understand its cause, then design, develop, test and release again.</p>
+
+  <div class="callout callout-warn">
+    <span class="label">Two failures from last week, and what caused them</span>
+    <p><strong>Microsoft Exchange went down Thursday.</strong> According to Microsoft, a patch deployed months earlier carried a bug that only appeared on hardware with many CPU cores. <strong>Their test environment used older machines than production did.</strong> One of the cardinal rules is to test on hardware matching production &mdash; easy to say, expensive to do.</p>
+    <p>The bug itself was a <strong>contention</strong> problem. Imagine a counter holding 10, and two processors read it at the same instant, each add 1, and each write back 11. The answer should be 12. Systems have mechanisms to stop two threads touching the same memory simultaneously; the flaw was in one of those.</p>
+    <p><strong>The FAA had a communications outage Friday</strong> and issued a nationwide <em>ground stop</em> &mdash; no new departures, planes already airborne allowed to land. The last time that happened was September 11, 2001. Reportedly a network change in Arkansas brought it down. Complex systems fail, sometimes for very small reasons.</p>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="label">You can't boil the ocean</span>
+    <p>Break a large problem into smaller ones and solve those &mdash; <strong>divide and conquer</strong>. It's also what lets you split work across teams.</p>
+    <p>The catch: when the pieces come back you have to integrate and test them properly. Boeing used to build nearly everything in house, moved to outsourcing components, and had serious problems when parts didn't meet the standard. There are no free solutions here.</p>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="eyebrow">Computer programming</div>
+  <h2><span class="topic-num">09</span>Programming languages</h2>
+
+  <div class="callout callout-key">
+    <span class="label">Why languages exist at all</span>
+    <p>A CPU understands only binary machine instructions, and <strong>different CPUs understand different ones.</strong> Intel and AMD share an instruction set, so a program built for one runs on the other. The ARM chips in Apple Macs and in your phone use a different one entirely.</p>
+    <p>Like a book in English and a reader who only speaks Spanish. The ideas transfer; the encoding doesn't.</p>
+    <p>You write in a high-level language and <strong>compile it for the target</strong> &mdash; once for Intel, once for ARM, from the same source.</p>
+  </div>
+
+  <h3>Compiled vs. interpreted</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Compiled</th><th>Interpreted</th></tr></thead>
+    <tbody>
+      <tr><td>When translation happens</td><td>All at once, before running</td><td>Line by line, as it runs</td></tr>
+      <tr><td>Speed</td><td>Fastest &mdash; the CPU runs real machine instructions</td><td>Slower &mdash; extra work at run time</td></tr>
+      <tr><td>Examples</td><td>C, C++, C#</td><td>Python, JavaScript</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>Java sits between them.</strong> A Java compiler produces <strong>bytecode</strong>, which no chip runs directly. The <strong>Java Virtual Machine</strong> runs it, and JVMs exist for every kind of computer &mdash; including IBM mainframes. That's what "write once, run anywhere" means. A <strong>just-in-time compiler</strong> then converts hot bytecode into real machine instructions for speed. Microsoft's <strong>.NET</strong>, which C# compiles to, works on the same principle.</p>
+
+  <h3>Generations</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Gen</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1st</strong></td><td>Machine code &mdash; literal ones and zeros. Early programmers even used plugboards.</td></tr>
+      <tr><td><strong>2nd</strong></td><td><strong>Assembly</strong> &mdash; human-readable names for individual CPU instructions. "Load this location into a register, add that one, store the result." Very low level.</td></tr>
+      <tr><td><strong>3rd</strong></td><td>Compiled and interpreted languages &mdash; Python, Java, C, JavaScript.</td></tr>
+      <tr><td><strong>4th</strong></td><td>Domain languages like <strong>SQL</strong> for databases.</td></tr>
+      <tr><td><strong>5th</strong></td><td>Systems that generate systems &mdash; which today means <strong>AI writing code</strong>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Languages you'll meet</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Language</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Python</strong></td><td>Currently the most popular. Scientific work, data analysis, AI, general purpose.</td></tr>
+      <tr><td><strong>JavaScript</strong></td><td>Makes web pages interactive. Badly named &mdash; it isn't Java. With <strong>Node</strong> it also builds desktop applications; VS Code is one.</td></tr>
+      <tr><td><strong>SQL</strong></td><td>Relational databases.</td></tr>
+      <tr><td><strong>R</strong></td><td>Statistics and research &mdash; common in medical fields.</td></tr>
+      <tr><td><strong>Java / Kotlin</strong></td><td>Android apps and a great deal of business software. Kotlin is far less verbose.</td></tr>
+      <tr><td><strong>C / C++</strong></td><td>Operating systems and anything needing maximum speed. <em>The Linux kernel is written in C.</em></td></tr>
+      <tr><td><strong>C#</strong></td><td>Microsoft's .NET ecosystem.</td></tr>
+      <tr><td><strong>COBOL</strong></td><td>Common Business Oriented Language &mdash; still running banks and insurers.</td></tr>
+      <tr><td><strong>HTML</strong></td><td><strong>Not a programming language.</strong> It describes the structure of a page. JavaScript supplies the behavior.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="label">Grace Hopper</span>
+    <p>A mathematician who joined the Navy in World War II through the <strong>WAVES</strong> and retired a rear admiral. She's credited as the mother of <strong>COBOL</strong>, and with finding one of the first computer "bugs" &mdash; an actual moth stuck in a relay, now at the Smithsonian.</p>
+    <p>I saw her speak once at Walt Disney World and didn't know who she was. She handed everyone an <strong>eleven-inch piece of wire</strong>: the distance light travels in a <strong>nanosecond</strong>. She'd been struggling to convey what a billionth of a second means, and someone suggested she just hand it to people.</p>
+    <p>Her other famous line &mdash; <em>"it's easier to ask forgiveness than to get permission"</em> &mdash; I'd be careful with. Where I work, changes go through a change-control system for good reasons.</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">AI writing code &mdash; the open question</span>
+    <p>AI writes code well, and AI coding assistants are now standard. I learned to program by making mistakes and fixing them, over and over, which is how the skill actually forms.</p>
+    <p>The concern isn't the tool. It's this: <strong>you're still responsible for reviewing and testing what it produces</strong> &mdash; and if you never learned to program, how good a review can you give? Worth thinking about before next week.</p>
+  </div>
+</section>
+
+<section id="powerpoint">
+  <div class="eyebrow">Demonstration</div>
+  <h2><span class="topic-num">10</span>PowerPoint &mdash; the tricky parts</h2>
+
+  <h3>Headers and footers</h3>
+  <p><strong>Insert &rarr; Header &amp; Footer.</strong> You can add a date, a slide number and footer text to every slide at once, and tick <strong>Don't show on title slide</strong>.</p>
+  <div class="callout callout-info">
+    <span class="label">Fixed vs. update automatically</span>
+    <p><strong>Update automatically</strong> shows today's date every time the file opens. Right for a deck you re-present. <strong>Fixed</strong> keeps the date you type &mdash; right when the date records when the document was <em>created</em>.</p>
+  </div>
+  <p><strong>Slide numbering:</strong> if your title slide isn't numbered but numbering still starts at 1 on it, your second slide shows "2". Set the deck to <strong>start numbering at 0</strong> in Page Setup and the first content slide becomes 1.</p>
+
+  <h3>Presenting shortcuts</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>B</kbd></td><td>Blanks the screen to black. Press again to return.</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Blanks the screen to white.</td></tr>
+      <tr><td>Type a number + <kbd>Enter</kbd></td><td>Jumps straight to that slide.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>B and W are genuinely useful: when you want everyone's attention off the slide and back on the discussion, blank it.</p>
+
+  <h3>Layouts and importing an outline</h3>
+  <p><strong>Home &rarr; Layout</strong> switches a slide's structure &mdash; title and content, two content panes, and so on.</p>
+  <p><strong>Home &rarr; New Slide &rarr; Slides from Outline</strong> (on Mac, just <em>Outline</em>) builds slides automatically from a text document: headings become titles, the text under them becomes bullets. <em>On Mac this accepts <strong>RTF</strong>, not .docx &mdash; save your outline as Rich Text first.</em></p>
+
+  <h3>Alt text &mdash; an accessibility requirement</h3>
+  <p>Right-click an image &rarr; <strong>View Alt Text</strong> and describe it. Screen readers use this so someone who can't see the image still knows what it shows. PowerPoint can generate a description with AI &mdash; <strong>read it and fix it</strong>, because it's often imprecise.</p>
+
+  <h3>Align and distribute</h3>
+  <p>Click one object, hold <kbd>Shift</kbd>, click the others. Then <strong>Arrange &rarr; Align</strong>:</p>
+  <ul>
+    <li><strong>Align Middle</strong> puts them all on the same horizontal line.</li>
+    <li><strong>Distribute Horizontally</strong> spaces them evenly.</li>
+  </ul>
+  <p>Two clicks, and three objects that were nearly lined up become exactly lined up. It's the difference between a deck that looks careful and one that doesn't.</p>
+
+  <h3>Animations</h3>
+  <p><strong>Animations</strong> tab &rarr; pick an object &rarr; choose an effect such as <strong>Fly In</strong>. <strong>Effect Options</strong> sets the direction &mdash; from the bottom, the top left, the bottom right. Each animated object then appears on its own click, so you reveal points one at a time. There are exit effects too.</p>
+
+  <h3>Internal hyperlinks and hidden slides</h3>
+  <p>Select text &rarr; <strong>Insert &rarr; Link</strong>. As well as a web address (a <strong>URL</strong> &mdash; <em>Uniform</em> Resource Locator), you can link to <strong>another slide in this deck</strong>.</p>
+  <div class="callout callout-key">
+    <span class="label">Pair it with Hide Slide</span>
+    <p>A linked detail slide will still appear in the normal sequence unless you hide it. Right-click it &rarr; <strong>Hide Slide</strong> (or Slide Show &rarr; Hide Slide).</p>
+    <p>Now it's skipped when you page through &mdash; but the hyperlink still jumps to it. That's how you keep backup detail on hand for a question without forcing everyone through it.</p>
+  </div>
+
+  <h3>Background contrast</h3>
+  <p><strong>Design &rarr; Format Background &rarr; Solid Fill.</strong> White text on light blue is close to unreadable; the same text on dark blue is fine. Contrast is an accessibility issue, not a taste one &mdash; and it's exactly the kind of thing that costs points on the final presentation.</p>
+</section>
+
+<section id="grading">
+  <div class="eyebrow">Course business</div>
+  <h2><span class="topic-num">11</span>Where your grade comes from</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Weight</th><th>Component</th></tr></thead>
+    <tbody>
+      <tr><td><strong>30%</strong></td><td>Connect adaptive learning assignments and video cases</td></tr>
+      <tr><td><strong>20%</strong></td><td>SimNet chapter assignments &mdash; 5 Word, 5 Excel, 4 PowerPoint</td></tr>
+      <tr><td><strong>15%</strong></td><td>The three capstone projects (Word, Excel, PowerPoint)</td></tr>
+      <tr><td><strong>15%</strong></td><td>The three Office exams</td></tr>
+      <tr><td><strong>15%</strong></td><td>Hour of Code (~5%), NotebookLM, and the other projects</td></tr>
+      <tr><td><strong>5%</strong></td><td>Final PowerPoint presentation</td></tr>
+      <tr><td><em>+5%</em></td><td><em>Extra credit for presenting it live on the last day</em></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Attendance is not part of your grade.</strong> Essentially all of it comes from assignments &mdash; which means doing them is the entire strategy.</p>
+
+  <div class="callout callout-warn">
+    <span class="label">Exams: one attempt, and why that matters</span>
+    <p>Capstone projects give you <strong>two attempts</strong>. Exams give you <strong>one</strong> &mdash; and once you start, if your computer dies or you close the window, <strong>it submits in whatever state you left it</strong>.</p>
+    <p>If that happens to you, <strong>email me and I'll give you another attempt.</strong> That offer is open to anyone who asks.</p>
+  </div>
+
+  <div class="callout callout-key">
+    <span class="label">The final presentation</span>
+    <p><strong>Seven slides:</strong> a title slide, five content slides, and a thank-you slide. <strong>Any topic you choose.</strong></p>
+    <p>This is your chance to tell me something about you &mdash; something you're passionate about. Use images from the internet, use the animations from tonight, be creative. Present it live on the last day of class and you get another 5% as extra credit.</p>
+  </div>
+</section>
+
+<section id="homework">
+  <div class="eyebrow">Due next</div>
+  <h2><span class="topic-num">12</span>Before next class</h2>
+
+  <div class="activity">
+    <h3>Your tasks</h3>
+    <ol>
+      <li><strong>The Connect adaptive learning assignments</strong> for internet research and computer programming. Everything above covers them.</li>
+      <li><strong>This week's assignments are due in two weeks.</strong> Earlier work that's past due can still be submitted without penalty &mdash; <strong>except NotebookLM</strong>, which I grade by hand and which closes <strong>November 30</strong>.</li>
+      <li><strong>Start thinking about your final presentation topic.</strong> You now know everything you need to build it.</li>
+      <li><strong>Come to next week ready to code.</strong> Hour of Code, in class, with help available.</li>
+      <li><strong>If you're significantly behind, email me this week.</strong> There is still enough time, and I would much rather help you finish than watch you run out of weeks.</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="label">Two to think about</span>
+    <p><strong>(1)</strong> In the tuition program, what happens if the user types <code>twelve</code> instead of <code>12</code>? What kind of error is that &mdash; syntax or logic?<br>
+    <strong>(2)</strong> You want PDFs about flu vaccines from the CDC only. Write the search. Watch your spaces.</p>
+  </div>
+
+  <p><strong>Getting help:</strong> email me, or book a time through the Canvas link. Next week I'll be in the main room the whole session &mdash; bring any assignment you're stuck on, not just the Hour of Code.</p>
+</section>
+
+</main>
+
+<footer>
+  <span>CGS 1060C &middot; Introduction to Computer Technology and Applications</span>
+  <span>jmasseri@mdc.edu</span>
+</footer>
+</body>
+</html>
