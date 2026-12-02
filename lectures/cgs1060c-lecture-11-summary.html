@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGS 1060C — Lecture 11 Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14; --panel: #0e1420; --panel-2: #131b2a; --line: #1e293b;
+  --text: #dbe3f0; --muted: #8b9bb4; --accent: #f0b429; --accent-dim: #7a5c14;
+  --warn: #f87171; --ok: #4ade80; --info: #60a5fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300; font-size: 16.5px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+pre, code, kbd, samp, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+}
+header.doc { position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.doc .inner { max-width: 860px; margin: 0 auto; padding: 18px 24px 12px; }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+}
+header.doc h1 { margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -.01em; }
+header.doc .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+nav.sections { max-width: 860px; margin: 0 auto; padding: 0 24px 14px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+nav.sections a {
+  font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 11px; transition: all .15s ease;
+}
+nav.sections a:hover { color: var(--accent); border-color: var(--accent-dim); background: var(--panel); }
+main { max-width: 860px; margin: 0 auto; padding: 36px 24px 90px; }
+section { margin-bottom: 46px; }
+section > .eyebrow { margin-bottom: 3px; }
+h2 { font-size: 22px; font-weight: 600; margin: 0 0 14px; letter-spacing: -.01em; }
+h3 { font-size: 16.5px; font-weight: 600; color: #f2f6fc; margin: 26px 0 4px; }
+p { margin: 12px 0; }
+strong { font-weight: 600; color: #f2f6fc; }
+em { color: var(--muted); font-style: italic; }
+a { color: var(--info); }
+ul, ol { padding-left: 22px; margin: 12px 0; }
+li { margin: 7px 0; }
+li::marker { color: var(--accent-dim); }
+.topic-num {
+  font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  color: var(--accent); font-size: .82em; font-weight: 500; margin-right: 9px;
+}
+.callout { margin: 20px 0; padding: 15px 18px; border-radius: 0 8px 8px 0; background: var(--panel); border-left: 3px solid var(--line); }
+.callout p:first-child { margin-top: 0; } .callout p:last-child { margin-bottom: 0; }
+.callout .label {
+  display: block; font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0; font-size: 10.5px; letter-spacing: .16em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.callout-warn { border-left-color: var(--warn); } .callout-warn .label { color: var(--warn); }
+.callout-info { border-left-color: var(--info); } .callout-info .label { color: var(--info); }
+.callout-note { border-left-color: var(--accent); } .callout-note .label { color: var(--accent); }
+.callout-key { border-left-color: var(--ok); background: linear-gradient(90deg, rgba(74,222,128,.06), var(--panel)); }
+.callout-key .label { color: var(--ok); }
+.table-wrap { margin: 20px 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--panel); }
+th {
+  background: var(--panel-2); text-align: left; font-weight: 600; font-size: 11.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); padding: 10px 13px; border-bottom: 1px solid var(--line);
+}
+td { padding: 10px 13px; border-bottom: 1px solid rgba(30,41,59,.55); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(240,180,41,.035); }
+kbd {
+  background: var(--panel-2); border: 1px solid #2c3a52; border-bottom-width: 2px; border-radius: 4px;
+  padding: 2px 6px; font-size: .84em; color: var(--accent); white-space: nowrap;
+}
+pre {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+}
+pre code { background: none; border: none; padding: 0; color: var(--text); }
+.activity {
+  margin: 22px 0; background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;
+}
+.activity h3 { margin-top: 0; color: var(--accent); }
+.activity ol, .activity ul { margin-bottom: 0; }
+.reminder-list { list-style: none; padding-left: 0; }
+.reminder-list li { padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(30,41,59,.5); position: relative; font-size: 15px; }
+.reminder-list li:last-child { border-bottom: none; }
+.reminder-list li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent); }
+code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: .88em; color: var(--accent); }
+footer {
+  max-width: 860px; margin: 0 auto; padding: 22px 24px 60px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+@media print { header.doc { position: static; } nav.sections { display: none; } }
+
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+pre code { background: none; border: none; padding: 0; color: var(--text); }
+blockquote { margin: 18px 0; padding: 14px 18px; background: var(--panel);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+blockquote p { margin: 0; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <div class="inner">
+    <div class="eyebrow">CGS 1060C &middot; Miami Dade College &middot; Lecture 11 (Week 12)</div>
+    <h1>Hour of Code &mdash; Minecraft Adventurer</h1>
+    <div class="sub">Tuesday, November 25, 2026 &middot; Online (Microsoft Teams)</div>
+  </div>
+  <nav class="sections">
+    <a href="#objectives">Objectives</a>
+    <a href="#account">1. Create your account</a>
+    <a href="#join">2. Join the section</a>
+    <a href="#levels">3. Work the levels</a>
+    <a href="#submit">4. Submit</a>
+    <a href="#concepts">The concepts</a>
+    <a href="#tutor">Python Tutor</a>
+    <a href="#whybother">Why learn this</a>
+    <a href="#deadlines">What's left</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="objectives">
+  <div class="eyebrow">Agenda</div>
+  <h2>What this session was for</h2>
+  <p>A short one before the holiday. All the required topic lectures are now complete, so this session walked through the one programming assignment in the course from start to finish. By the end you should be able to:</p>
+  <ul>
+    <li>Create a <strong>CodeAI</strong> account correctly &mdash; including the one detail that matters for your grade.</li>
+    <li>Join our course section so I can see your progress.</li>
+    <li>Work through the 14 Minecraft Adventurer levels.</li>
+    <li>Download your certificate and submit it in Canvas.</li>
+    <li>Use <strong>Python Tutor</strong> to watch a program run one line at a time &mdash; the best study tool in this course.</li>
+  </ul>
+
+  <div class="callout callout-key">
+    <span class="label">The assignment in one paragraph</span>
+    <p>Go to <strong>code.org</strong> through the Canvas link, make an account, join our section, finish the <strong>14 Minecraft Adventurer puzzles</strong>, download the certificate as a PDF, and upload that PDF to the Canvas assignment. <strong>Budget about an hour.</strong> You can stop partway and come back &mdash; which is exactly why your login needs to be one you'll remember.</p>
+  </div>
+</section>
+
+<section id="account">
+  <div class="eyebrow">Step 1</div>
+  <h2><span class="topic-num">01</span>Create your CodeAI account</h2>
+
+  <p>Start from Canvas, not from a search engine. Two routes to the same place:</p>
+  <ul>
+    <li><strong>Modules</strong> &rarr; scroll to the <strong>Canvas Assignments</strong> section &rarr; the Hour of Code assignment, or</li>
+    <li>the link on the course <strong>homepage</strong></li>
+  </ul>
+  <p>Open the assignment and click the link inside it. That takes you to code.org.</p>
+
+  <div class="callout callout-info">
+    <span class="label">The site has a new name</span>
+    <p>Code.org rebranded to <strong>CodeAI</strong> in June 2026, as part of a shift toward teaching how artificial intelligence works. The web address is still <strong>code.org</strong>, so don't be thrown when the branding says something different from the link you clicked.</p>
+  </div>
+
+  <p>Choose <strong>sign up as a student</strong>. Even if you already have an old account from middle or high school &mdash; and a few of you do &mdash; <strong>create a new one for this course</strong>.</p>
+
+  <div class="callout callout-warn">
+    <span class="label">Use your real full name &mdash; this one affects your grade</span>
+    <p>Register with your <strong>full first name and last name</strong>, exactly as they appear in Canvas.</p>
+    <p>Here's why. I have instructor access to see what students in my section actually completed on CodeAI, and I check the certificate you upload against that record. If I can't match your CodeAI name to your Canvas name, <strong>I can't confirm the work is yours</strong> &mdash; and a certificate PDF on its own is easy to fake. Matching names is what lets me give you credit quickly.</p>
+  </div>
+
+  <p>Pick an <strong>email address you can actually get into</strong> and a <strong>password you'll remember</strong>. Any email works &mdash; it doesn't have to be your MDC one. The reason this matters: if you don't finish in one sitting, those credentials are how you get back to your saved progress.</p>
+
+  <div class="callout callout-note">
+    <span class="label">A note on the password I typed in class</span>
+    <p>The form asks for a minimum of six characters, and to move the demo along I typed <code>123456</code>. <strong>Don't do that.</strong> It's exactly the kind of password that appears in every breach list we looked at in the security lecture. Use something real.</p>
+  </div>
+</section>
+
+<section id="join">
+  <div class="eyebrow">Step 2</div>
+  <h2><span class="topic-num">02</span>Join our course section</h2>
+  <p>The Canvas link carries our section code with it, so clicking through from Canvas should put you in the right place automatically. When it has worked, you'll land on a page showing you've joined the section.</p>
+  <div class="callout callout-info">
+    <span class="label">If you're not sure it worked</span>
+    <p>Email me and I'll check from my side &mdash; I can see the section roster. Don't just assume and start working, because <strong>progress recorded outside the section is progress I can't see.</strong></p>
+  </div>
+</section>
+
+<section id="levels">
+  <div class="eyebrow">Step 3</div>
+  <h2><span class="topic-num">03</span>Work through the 14 levels</h2>
+
+  <p>This uses <strong>Blockly</strong>, a visual programming language &mdash; you drag command blocks together instead of typing code. It's the same idea as <strong>Scratch</strong> from MIT, which some of you will have seen before.</p>
+
+  <h3>The three parts of the screen</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Area</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Left</strong> &mdash; playspace</td><td>The Minecraft grid where your program runs. The level instructions are written underneath it.</td></tr>
+      <tr><td><strong>Middle</strong> &mdash; toolbox</td><td>The available command blocks: move forward, turn right, turn left, destroy block, place block, repeat.</td></tr>
+      <tr><td><strong>Right</strong> &mdash; workspace</td><td>Where you build your program by stacking blocks.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><strong>Drag a block</strong> from the toolbox into the workspace, then press <strong>Run</strong>.</li>
+    <li><strong>Stack blocks</strong> by dragging one underneath another until an <strong>orange line</strong> appears, then dropping. They snap together.</li>
+    <li>Blocks run <strong>top to bottom, in order.</strong> That's a <em>sequence</em>.</li>
+    <li><strong>Delete a block</strong> by dragging it from the stack back into the toolbox.</li>
+    <li><strong>Start Over</strong> (top right of the workspace) resets the level.</li>
+    <li>A small <strong>triangle</strong> on a block means it has options &mdash; click it to choose a direction, a number of repetitions, and so on.</li>
+    <li>There's a <strong>read-aloud button</strong> that will read the instructions to you, and you can <strong>turn off the background music</strong> if it bothers you.</li>
+  </ul>
+
+  <div class="callout callout-key">
+    <span class="label">Under the hood, you are writing JavaScript</span>
+    <p>This is the line from the intro video worth holding onto. Those blocks aren't a toy layer on top of nothing &mdash; dragging them <strong>generates real JavaScript code</strong>, and there's a <em>show code</em> option so you can see it.</p>
+    <p>Which means the concepts are not simplified versions of programming concepts. They're the actual ones, with the typing removed so you can concentrate on the logic.</p>
+  </div>
+
+  <h3>There is more than one right answer &mdash; and some are better</h3>
+  <p>In class I solved the tree-chopping level the long way on purpose: turn right, move forward, turn left, move forward, then destroy. It failed the first time, I fixed it, and it worked &mdash; but it took six blocks to do what two could.</p>
+  <p>Notice the counter showing <strong>how many blocks you used against the ideal number.</strong> Getting the sheep is the pass; getting it in the ideal number of blocks is the lesson. This is what programmers mean by <strong>efficiency</strong>, and it's the same instinct as choosing a formula in Excel over typing values by hand.</p>
+
+  <div class="callout callout-info">
+    <span class="label">Repeat loops</span>
+    <p>Partway through, the levels start needing a lot of move-forward blocks in a row. Instead of stacking four of them, use a <strong>repeat block</strong>: wrap the command once and tell it how many times to run.</p>
+    <p>Mojang's own developers use repeat loops to place the thousands of blocks that make up a new Minecraft world &mdash; and also for small things, like making Alex's feet move back and forth as she walks. It's the same construct we called a <em>loop</em> in last week's flowcharts.</p>
+  </div>
+
+  <p>The levels get progressively harder. If one stumps you, there are short videos built into the course at several points &mdash; they're worth watching rather than skipping.</p>
+</section>
+
+<section id="submit">
+  <div class="eyebrow">Step 4</div>
+  <h2><span class="topic-num">04</span>Get your certificate and submit it</h2>
+  <ol>
+    <li>Finish all 14 levels. At the end, CodeAI tells you that you've <strong>earned a certificate</strong>.</li>
+    <li>There's a button to <strong>print the certificate</strong>. Print it <strong>as a PDF</strong> rather than to paper. <em>(A screenshot will also do if the PDF gives you trouble.)</em></li>
+    <li>Go back to the <strong>Hour of Code assignment in Canvas</strong>.</li>
+    <li><strong>Upload the PDF</strong> as your submission and click <strong>Submit</strong>.</li>
+  </ol>
+  <div class="callout callout-note">
+    <span class="label">This one is graded by hand</span>
+    <p>Like the NotebookLM assignment, I grade this manually &mdash; I check your certificate, then verify against my CodeAI instructor view that the levels were actually completed. So the grade won't appear instantly. If it hasn't shown up after a few days, email me.</p>
+  </div>
+</section>
+
+<section id="concepts">
+  <div class="eyebrow">Carried over from last week</div>
+  <h2><span class="topic-num">05</span>Why a computer needs this much precision</h2>
+
+  <div class="callout callout-key">
+    <span class="label">The rule the whole assignment rests on</span>
+    <p><strong>A computer does exactly what you tell it to do, and only what you tell it to do.</strong></p>
+    <p>Remember the peanut butter and jelly video &mdash; the student who wrote "you must put on the jelly," so the teacher put the jelly on <em>herself</em>. Nobody mentioned a plate or a knife. Your blocks are the same: Alex doesn't know you <em>meant</em> for her to walk around the wall.</p>
+  </div>
+
+  <h3>How we got from wires to blocks</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Era</th><th>How you programmed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1940s&ndash;50s</strong></td><td><strong>Plugboards</strong> &mdash; you physically inserted wires into a board to create the circuits that performed a calculation.</td></tr>
+      <tr><td><strong>Gen 1</strong></td><td><strong>Machine code</strong> &mdash; raw binary instructions, the only thing a CPU actually understands.</td></tr>
+      <tr><td><strong>Gen 2</strong></td><td><strong>Assembly</strong> &mdash; short mnemonics standing for single CPU instructions: <em>load this memory location into a register, add that one, store the result in a third.</em> An <strong>assembler</strong> turned it into binary.</td></tr>
+      <tr><td><strong>Gen 3</strong></td><td><strong>Compiled and interpreted languages</strong> &mdash; COBOL and FORTRAN in the late 50s and 60s were the first that "almost looked like English, but weren't exactly English." Grace Hopper is credited as the mother of COBOL.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Blockly sits one step further along again: you're not even typing the English-like words, you're assembling them. But the logic underneath hasn't changed since the plugboards.</p>
+
+  <h3>Syntax errors versus logic errors</h3>
+  <div class="callout callout-warn">
+    <span class="label">"It says there are no errors, so why is the answer wrong?"</span>
+    <p>When I worked as a student assistant, I heard this constantly &mdash; and it's the most important distinction in programming.</p>
+    <p>A <strong>syntax error</strong> means the computer can't understand what you wrote: a misspelling, a missing colon. The compiler catches these and refuses to run.</p>
+    <p>A <strong>logic error</strong> means your program is perfectly valid and does the wrong thing &mdash; you meant to add two numbers and divided them instead. <strong>No compiler will ever catch this.</strong> "It compiled clean" tells you nothing about whether the answer is right.</p>
+    <p>In the Hour of Code, a logic error is Alex walking confidently into a wall. The program ran fine. The instructions were wrong.</p>
+  </div>
+  <p>How you find them: run the program, see the wrong result, add displays at points in the middle to see what the values actually are, narrow it down, fix it, run again. <strong>That loop is the skill.</strong></p>
+</section>
+
+<section id="tutor">
+  <div class="eyebrow">Study tool</div>
+  <h2><span class="topic-num">06</span>Python Tutor &mdash; watch a program think</h2>
+
+  <p>This is the most useful thing in this page. Go to <strong>pythontutor.com</strong>, paste in a program, and click <strong>Visualize Execution</strong>. It then runs the program <strong>one line at a time</strong>, and shows you every value it puts in memory as it goes.</p>
+
+  <p>I stepped through last week's tuition program with it. Here's what it reveals, using 14 credits:</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Step</th><th>What you see</th></tr></thead>
+    <tbody>
+      <tr><td>The <code>input()</code> line runs</td><td>A box appears in memory labelled <strong>credits</strong>, holding <code>"14"</code> &mdash; <strong>with quotation marks around it</strong></td></tr>
+      <tr><td>The <code>while</code> test runs</td><td>The highlight <strong>jumps straight over</strong> the error message &mdash; you can see the condition was false</td></tr>
+      <tr><td><code>int(credits)</code> runs</td><td>The <strong>quotation marks disappear.</strong> Same 14, different type</td></tr>
+      <tr><td>The <code>if</code> test runs</td><td>14 is less than 15, so it takes the $500 branch</td></tr>
+      <tr><td>The multiplication runs</td><td>A <em>second</em> box appears, <strong>cost</strong>, holding <strong>7000</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-key">
+    <span class="label">What those quotation marks mean &mdash; the #1 beginner bug</span>
+    <p>The quotes tell you the 14 is a <strong>string</strong> &mdash; text &mdash; and <strong>not a number you can do arithmetic on.</strong></p>
+    <p><code>input()</code> <em>always</em> hands you text, even when the user typed digits. That's why the program has to call <code>int()</code> before multiplying. Watching the quotes vanish is the clearest possible picture of a conversion happening.</p>
+  </div>
+
+  <div class="callout callout-note">
+    <span class="label">Correction from class</span>
+    <p>At 15 credits the program charges $350 per credit, so the total is <strong>$5,250</strong> &mdash; I said $5,200 in class. (The 14-credit figure of $7,000 was right.)</p>
+    <p>And yes, the pricing is unfair, which was the point of showing it: <strong>14 credits costs $7,000 and 15 credits costs $5,250.</strong> The program does exactly what the rule says. Whether the rule is sensible is a different question from whether the code is correct &mdash; and that distinction comes up constantly in real software.</p>
+  </div>
+
+  <h3>Order of operations, in code</h3>
+  <p>Same <strong>PEMDAS</strong> rule you learned in math &mdash; parentheses, exponents, multiplication and division, addition and subtraction &mdash; and computers follow it exactly.</p>
+  <p>The validation line is <code>while not credits.isdigit() or int(credits) == 0</code>, and the precedence question is what binds to what. The answer: <strong>there are no implied parentheses around a whole side.</strong> It reads as two separate tests joined by <code>or</code> &mdash; <em>is it not a digit</em>, or <em>is it zero</em>. If either is true, the error message fires and you're asked again.</p>
+  <div class="callout callout-info">
+    <span class="label">A detail worth knowing</span>
+    <p>The order of those two tests is deliberate. Type <code>abc</code>, and <code>not credits.isdigit()</code> is already true &mdash; so Python <strong>never evaluates</strong> <code>int(credits)</code> at all. Which is lucky, because <code>int("abc")</code> would crash the program.</p>
+    <p>That's called <strong>short-circuiting</strong>: once an <code>or</code> has found a true answer, it stops looking. Put those two tests in the opposite order and the program breaks on any letter.</p>
+  </div>
+  <p><strong>Try Python Tutor on the tuition program yourself.</strong> Enter <code>14</code>, then <code>0</code>, then <code>abc</code>, and watch what each one does differently. Fifteen minutes with that will teach you more about how code runs than re-reading the chapter.</p>
+</section>
+
+<section id="whybother">
+  <div class="eyebrow">Worth thinking about</div>
+  <h2><span class="topic-num">07</span>Learning to program when AI can write it for you</h2>
+
+  <p>I'll be straight with you about a problem I have. I also teach Python, C++ and SQL courses. You can take an assignment prompt I wrote &mdash; however complicated &mdash; paste it into a free AI search, get back working code, drop it into Visual Studio Code, compile it and run it. It works.</p>
+
+  <div class="callout callout-key">
+    <span class="label">Why I still want you to struggle with the first few</span>
+    <p>I think learning to program is like learning the guitar. <strong>You have to physically practice to build the muscle memory.</strong> You sit down, write the code yourself, get syntax errors, fix them, get no errors and still the wrong answer, hunt down the logic error, and fix that too.</p>
+    <p>That loop is where the understanding forms. Skip it and you have output without the ability to tell whether the output is right.</p>
+  </div>
+
+  <p>My working answer, for any programming course you take: <strong>write your first programs yourself, without AI. Then start bringing AI in to help.</strong> By then you'll be able to review what it produces &mdash; which is the part you remain responsible for either way.</p>
+
+  <div class="callout callout-info">
+    <span class="label">One thing to notice about the people who built this</span>
+    <p>Jens Bergensten, Minecraft's lead developer, started programming at eleven or twelve because he wanted to make games, and someone told him that making games meant learning to program. What he says he actually loves is "designing and figuring out the architecture of things."</p>
+    <p>There's an old story about a surgeon working in difficult conditions who overheard a visitor say "I wouldn't do that for a million dollars," and replied, "neither would I." He wasn't doing it for the money. Psychologists call that <strong>self-actualization</strong> &mdash; and the cliché is a cliché because it's largely true: find work you'd choose anyway and the hours stop feeling like hours.</p>
+    <p>A lot of you in this section are headed into medicine. That's a field where you'll see hard things and also help people. It's worth doing.</p>
+  </div>
+</section>
+
+<section id="deadlines">
+  <div class="eyebrow">Due next</div>
+  <h2><span class="topic-num">08</span>What's left in the term</h2>
+
+  <div class="activity">
+    <h3>Your tasks</h3>
+    <ol>
+      <li><strong>The Hour of Code assignment</strong> &mdash; the whole of this page. Work on it over the holiday if you can; it's about an hour.</li>
+      <li><strong>NotebookLM</strong> &mdash; currently due <strong>November 30</strong>. I may extend it by a week; <strong>watch for an announcement</strong>, and treat November 30 as the date until you see one. Everyone who has turned this in has done an excellent job on it.</li>
+      <li><strong>Catch up on everything else.</strong> Past-due auto-graded assignments can still be submitted without penalty, and the zero clears when the work is graded.</li>
+      <li><strong>Start building your final presentation</strong> &mdash; seven slides, any topic you care about, with the option to present live on the last day for extra credit.</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="label">Under three weeks left &mdash; and this is the honest version</span>
+    <p>Most of you are in good shape. A few people are a long way behind, and <strong>it is not insurmountable</strong> &mdash; but it only works if you start now. <strong>You cannot do all of these assignments in the final week.</strong></p>
+    <p>Essentially your entire grade comes from assignments. Attendance isn't part of it. So doing them <em>is</em> the strategy, and there's nothing else that can substitute.</p>
+  </div>
+
+  <div class="callout callout-key">
+    <span class="label">If something is stuck, say so</span>
+    <p>I will override a grade when the system has treated you unfairly &mdash; it has already happened twice this term with an Excel file that got too large to submit, and both students got full credit for work they'd clearly done. I can't fix what I don't know about.</p>
+    <p><strong>Email me.</strong> I'll be reading email over the holiday, and I'll set up a one-on-one Teams meeting where you share your screen and we work through it together. That is almost always faster than another evening of being stuck.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>CGS 1060C &middot; Introduction to Computer Technology and Applications</span>
+  <span>jmasseri@mdc.edu</span>
+</footer>
+</body>
+</html>
